@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECHO-WEAVE — Pure HTML5</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="label">SCORE</div>
+      <div id="scoreVal" class="value">0</div>
+    </div>
+    <div class="hud-center">
+      <div class="label">COMBO</div>
+      <div id="comboVal" class="value accent">x1</div>
+    </div>
+    <div class="hud-right">
+      <div class="label">INTEGRITY</div>
+      <div id="livesVal" class="value">3</div>
+    </div>
+  </div>
+
+  <div id="overlay" class="overlay">
+    <div class="card">
+      <h1 class="title">ECHO-WEAVE</h1>
+      <p class="subtitle">Zero-Library HTML5 Arcade</p>
+      <div class="instructions">
+        <p><strong>MOVE</strong> with Mouse or WASD / Arrows</p>
+        <p><strong>CLOSE A LOOP</strong> with your glowing trail to vaporize enemies inside</p>
+        <p><strong>CLICK / SPACE</strong> to Phase-Dash (brief invulnerability)</p>
+        <p class="warn">Don't let enemies touch you or snap your open trail!</p>
+      </div>
+      <div class="high-score">BEST: <span id="bestScore">0</span></div>
+      <button id="startBtn" class="btn">INITIATE WEAVE</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
