@@ -161,8 +161,10 @@
   // --- Input ---
   window.addEventListener('keydown', (e) => {
     keys[e.code] = true;
-    if (e.code === 'Space' && running) {
+    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
       e.preventDefault();
+    }
+    if (e.code === 'Space' && running) {
       triggerDash();
     }
   });
@@ -365,8 +367,9 @@
         player.vy = 0;
       }
     } else {
-      player.vx *= 0.85;
-      player.vy *= 0.85;
+      const damp = Math.pow(0.85, dt * 60);
+      player.vx *= damp;
+      player.vy *= damp;
     }
 
     player.x = Math.max(player.radius, Math.min(width - player.radius, player.x + player.vx * dt));
@@ -450,12 +453,13 @@
     }
 
     // Update particles
+    const pDamp = Math.pow(0.94, dt * 60);
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.x += p.vx * dt;
       p.y += p.vy * dt;
-      p.vx *= 0.94;
-      p.vy *= 0.94;
+      p.vx *= pDamp;
+      p.vy *= pDamp;
       p.life -= dt;
       if (p.life <= 0) particles.splice(i, 1);
     }

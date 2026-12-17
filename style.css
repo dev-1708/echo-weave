@@ -203,3 +203,28 @@ canvas {
     font-size: 30px;
   }
 }
+
+@media (max-height: 550px) {
+  .card {
+    padding: 18px 22px;
+  }
+  .title {
+    font-size: 26px;
+    margin-bottom: 2px;
+  }
+  .subtitle {
+    margin-bottom: 12px;
+  }
+  .instructions {
+    font-size: 12px;
+    line-height: 1.45;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .high-score {
+    margin-bottom: 12px;
+  }
+  .btn {
+    padding: 10px 18px;
+  }
+}
