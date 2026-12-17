@@ -2,7 +2,7 @@
 
 A zero-library HTML5 arcade game built with pure HTML5 Canvas, CSS, and Vanilla JavaScript.
 
-**Play Live:** https://dev-1708.github.io/echo-weave/
+**Play Live:** https://echowavegame.vercel.app/ or https://dev-1708.github.io/echo-weave/
 
 ## How to Play
 
