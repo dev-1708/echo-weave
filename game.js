@@ -10,7 +10,9 @@
   const livesVal = document.getElementById('livesVal');
   const overlay = document.getElementById('overlay');
   const startBtn = document.getElementById('startBtn');
+  const dashBtn = document.getElementById('dashBtn');
   const bestScoreEl = document.getElementById('bestScore');
+  const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
   // --- Procedural Web Audio Engine (Zero external assets) ---
   class AudioEngine {
@@ -176,6 +178,41 @@
     if (running) triggerDash();
   });
 
+  // Touch controls: drag to move, two-finger tap or DASH button to dash
+  canvas.addEventListener('touchstart', (e) => {
+    if (!running) return;
+    e.preventDefault();
+    audio.init();
+    if (e.touches.length >= 2) {
+      triggerDash();
+      return;
+    }
+    const t = e.touches[0];
+    mouse.x = t.clientX;
+    mouse.y = t.clientY;
+    mouse.active = true;
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', (e) => {
+    if (!running) return;
+    e.preventDefault();
+    const t = e.touches[0];
+    mouse.x = t.clientX;
+    mouse.y = t.clientY;
+    mouse.active = true;
+  }, { passive: false });
+
+  dashBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (running) triggerDash();
+  }, { passive: false });
+
+  dashBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (running) triggerDash();
+  });
+
   function triggerDash() {
     if (player.dashCooldown <= 0 && player.dashTime <= 0) {
       player.dashTime = 0.22;
@@ -256,6 +293,7 @@
     running = true;
     overlay.classList.add('hidden');
     hud.classList.remove('hidden');
+    if (isTouchDevice) dashBtn.classList.remove('hidden');
     updateHUD();
   }
 
@@ -271,6 +309,7 @@
     startBtn.textContent = 'RE-INITIATE';
     overlay.classList.remove('hidden');
     hud.classList.add('hidden');
+    dashBtn.classList.add('hidden');
   }
 
   function updateHUD() {

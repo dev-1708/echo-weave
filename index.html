@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ECHO-WEAVE — Pure HTML5</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <canvas id="gameCanvas"></canvas>
 
@@ -24,14 +26,16 @@
     </div>
   </div>
 
+  <button id="dashBtn" class="dash-btn hidden" aria-label="Phase Dash">DASH</button>
+
   <div id="overlay" class="overlay">
     <div class="card">
       <h1 class="title">ECHO-WEAVE</h1>
       <p class="subtitle">Zero-Library HTML5 Arcade</p>
       <div class="instructions">
-        <p><strong>MOVE</strong> with Mouse or WASD / Arrows</p>
+        <p><strong>MOVE</strong> with Mouse, Touch Drag, or WASD / Arrows</p>
         <p><strong>CLOSE A LOOP</strong> with your glowing trail to vaporize enemies inside</p>
-        <p><strong>CLICK / SPACE</strong> to Phase-Dash (brief invulnerability)</p>
+        <p><strong>CLICK / SPACE / DASH</strong> to Phase-Dash (brief invulnerability)</p>
         <p class="warn">Don't let enemies touch you or snap your open trail!</p>
       </div>
       <div class="high-score">BEST: <span id="bestScore">0</span></div>
@@ -41,4 +45,5 @@
 
   <script src="game.js"></script>
 </body>
+
 </html>

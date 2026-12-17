@@ -9,6 +9,9 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
   background: #06080f;
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   color: #e2e8f0;
@@ -18,6 +21,7 @@ canvas {
   display: block;
   width: 100%;
   height: 100%;
+  touch-action: none;
   cursor: crosshair;
 }
 
@@ -156,4 +160,46 @@ canvas {
 
 .btn:active {
   transform: translateY(0);
+}
+
+.dash-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid rgba(56, 189, 248, 0.7);
+  background: rgba(15, 23, 42, 0.75);
+  color: #38bdf8;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+  z-index: 15;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.dash-btn:active {
+  transform: scale(0.92);
+  background: rgba(56, 189, 248, 0.25);
+}
+
+@media (max-width: 600px) {
+  #hud {
+    top: 12px;
+    gap: 24px;
+    padding: 8px 20px;
+  }
+  .value {
+    font-size: 18px;
+  }
+  .card {
+    padding: 28px 20px;
+  }
+  .title {
+    font-size: 30px;
+  }
 }
